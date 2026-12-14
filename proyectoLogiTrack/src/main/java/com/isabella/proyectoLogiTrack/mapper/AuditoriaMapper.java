@@ -1,5 +1,9 @@
 package com.isabella.proyectoLogiTrack.mapper;
 
+import com.isabella.proyectoLogiTrack.dto.response.AuditoriaDtoResponse;
+import com.isabella.proyectoLogiTrack.model.Auditoria;
+import org.springframework.stereotype.Component;
+
 // Solo lectura: la auditoría la crea el service, no el cliente
 @Component
 public class AuditoriaMapper {

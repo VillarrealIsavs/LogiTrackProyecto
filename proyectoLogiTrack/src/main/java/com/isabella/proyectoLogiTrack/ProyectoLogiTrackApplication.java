@@ -8,11 +8,10 @@ import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @SpringBootApplication
-public class LogiTrackApplication {
+public class ProyectoLogiTrackApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(LogiTrackApplication.class, args);
-		System.out.println("Hola");
+		SpringApplication.run(ProyectoLogiTrackApplication.class, args);
 	}
 
 	@Configuration
