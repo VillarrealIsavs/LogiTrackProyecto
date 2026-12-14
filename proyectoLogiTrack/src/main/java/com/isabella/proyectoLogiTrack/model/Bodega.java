@@ -1,5 +1,5 @@
-package com.isabella.proyectoLogiTrack.model;
 
+package com.isabella.proyectoLogiTrack.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -35,4 +35,5 @@ public class Bodega {
     @JoinColumn(name = "encargado_id")
     private Persona encargado;
 }
+
 

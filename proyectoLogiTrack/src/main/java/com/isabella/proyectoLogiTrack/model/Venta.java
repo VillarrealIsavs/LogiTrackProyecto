@@ -1,3 +1,4 @@
+
 package com.isabella.proyectoLogiTrack.model;
 
 import jakarta.persistence.*;
@@ -5,7 +6,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.CreationTimestamp;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -24,8 +24,6 @@ public class Venta {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @CreationTimestamp
-    @Column(nullable = false, updatable = false)
     private LocalDateTime fecha;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -34,7 +32,7 @@ public class Venta {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "empleado_id", nullable = false)
-    private Persona empleado;
+    private Empleado empleado;
 
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal total = BigDecimal.ZERO;
@@ -42,10 +40,5 @@ public class Venta {
     @OneToMany(mappedBy = "venta", cascade = CascadeType.ALL,
             orphanRemoval = true)
     private List<DetalleVenta> detalles = new ArrayList<>();
-
-    public void agregarDetalle(DetalleVenta detalle) {
-        detalle.setVenta(this);
-        detalles.add(detalle);
-    }
 }
 

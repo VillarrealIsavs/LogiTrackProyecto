@@ -1,3 +1,4 @@
+
 package com.isabella.proyectoLogiTrack.model;
 
 import jakarta.persistence.*;
@@ -33,3 +34,4 @@ public class Cliente {
     @Column(length = 100)
     private String correo;
 }
+

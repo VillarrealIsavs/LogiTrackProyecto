@@ -1,4 +1,12 @@
 package com.isabella.proyectoLogiTrack.dto.response;
 
-public class DetalleVentaDtoResponse {
-}
+import java.math.BigDecimal;
+
+public record DetalleVentaDtoResponse(
+        Long id,
+        Long productoId,
+        String productoNombre,
+        Integer cantidad,
+        BigDecimal precioUnitario,
+        BigDecimal subtotal
+) {}

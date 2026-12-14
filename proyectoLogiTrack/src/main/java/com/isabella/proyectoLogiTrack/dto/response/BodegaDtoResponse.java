@@ -1,4 +1,11 @@
 package com.isabella.proyectoLogiTrack.dto.response;
 
-public class BodegaDtoResponse {
-}
+public record BodegaDtoResponse(
+        Long id,
+        String nombre,
+        String ubicacion,
+        String ciudad,
+        Integer capacidad,
+        Long encargadoId,
+        String encargado
+) {}

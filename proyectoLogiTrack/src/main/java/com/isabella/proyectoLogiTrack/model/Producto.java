@@ -1,3 +1,4 @@
+
 package com.isabella.proyectoLogiTrack.model;
 
 import jakarta.persistence.*;
@@ -10,8 +11,8 @@ import java.math.BigDecimal;
 
 @Entity
 @Table(name = "producto")
-@Setter
 @Getter
+@Setter
 @AllArgsConstructor
 @NoArgsConstructor
 public class Producto {
