@@ -1,4 +1,3 @@
-
 package com.isabella.proyectoLogiTrack.model;
 
 import jakarta.persistence.*;
