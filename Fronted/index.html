@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOGITRACK — Gestión &amp; Logística</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header class="navbar">
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#productos" class="active" data-modulo="productos">Productos</a>
+      <a href="#bodegas" data-modulo="bodegas">Bodegas</a>
+      <a href="#movimientos" data-modulo="movimientos">Movimientos</a>
+      <a href="#ventas" data-modulo="ventas">Ventas</a>
+    </nav>
+
+    <div class="brand-logo">LOGITRACK</div>
+
+    <div class="nav-actions">
+      <button type="button" class="btn-pill" id="btnLogin">
+        Iniciar sesión <span class="circle-icon">→</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- SECCIÓN HERO -->
+  <section class="hero">
+    <div class="hero-bg-word">FashionTrack</div>
+    <div class="hero-visual-box">
+      <span class="status-tag">SISTEMA ACTIVO</span>
+      <h2>LOGITRACK</h2>
+      <p>Control de bodegas, inventario y movimientos</p>
+    </div>
+  </section>
+
+  <!-- SECCIÓN INTRO -->
+  <section class="intro-row">
+    <div class="intro-left">
+      <span>Sobre nosotros</span>
+      <strong>Qué gestionamos</strong>
+    </div>
+    <div class="intro-right">
+      <p>Cada operación en LogiTrack combina trazabilidad exacta, control multi-bodega y auditoría automática.</p>
+      <div class="action-row">
+        <button type="button" class="btn-pill" id="btnAbrirOperaciones">
+          Panel de funciones <span class="circle-icon">→</span>
+        </button>
+        <button type="button" class="btn-pill outline-pink" id="btnAbrirReportes">
+          Reportes y auditoría
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRANJA ROSA PRINCIPAL -->
+  <section class="pink-band" id="productos">
+    <div class="tabs-header">
+      <button type="button" class="tab-btn" data-tab="bodegas">Bodegas</button>
+      <button type="button" class="tab-btn active" data-tab="productos">Productos</button>
+      <button type="button" class="tab-btn" data-tab="movimientos">Movimientos</button>
+    </div>
+
+    <div class="cards-grid">
+      <!-- Renderizado dinámico desde app.js -->
+    </div>
+  </section>
+
+  <!-- SECCIÓN INFERIOR EDITORIAL -->
+  <section class="editorial-section">
+    <div class="editorial-text">
+      <p>
+        Nuestro equipo está enfocado en la eficiencia logística y el control total de inventarios, llevando precisión a cada bodega y movimiento registrado.
+      </p>
+      <p>
+        Pulsa cualquier botón para abrir su mini pantalla con formularios y acciones rápidas conectadas a tu API Spring Boot.
+      </p>
+      <button type="button" class="btn-pill" id="btnNuevoProducto">
+        + Nuevo producto <span class="circle-icon">→</span>
+      </button>
+
+      <div class="giant-watermark">MODA</div>
+    </div>
+
+    <div class="quick-cards">
+      <div class="quick-tile">
+        <h4>Bodegas &amp; Stock</h4>
+        <p>Consulta capacidad, ubicaciones y existencias por bodega.</p>
+        <button type="button" class="btn-pill" data-open-modal="bodegas">Abrir funciones</button>
+      </div>
+      <div class="quick-tile">
+        <h4>Movimientos &amp; Ventas</h4>
+        <p>Registra entradas, salidas, transferencias o ventas de clientes.</p>
+        <button type="button" class="btn-pill" data-open-modal="movimientos">Abrir funciones</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="footer-collections" id="bodegas">
+    <h3>Nuestras bodegas y módulos</h3>
+    <p>LogiTrack Sistema de Gestión de Inventarios</p>
+  </footer>
+
+  <!-- MINI PANTALLA (MODAL INTERACTIVO) -->
+  <div class="modal-backdrop" id="miniModal" aria-hidden="true">
+    <div class="mini-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="mini-modal-header">
+        <div>
+          <span class="modal-kicker" id="modalKicker">LOGITRACK MÓDULO</span>
+          <h3 id="modalTitle">Funciones</h3>
+        </div>
+        <button type="button" class="close-modal-btn" id="closeModalBtn" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="mini-modal-body" id="modalBody">
+        <!-- Contenido dinámico inyectado por app.js -->
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

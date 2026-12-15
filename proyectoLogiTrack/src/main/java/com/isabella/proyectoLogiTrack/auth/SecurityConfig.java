@@ -52,21 +52,30 @@ public class SecurityConfig {
 
                         // Solo ADMIN
                         .requestMatchers(
-                                "/api/persona/**",
+                                "/api/personas/**",
                                 "/api/auditoria/**",
                                 "/api/solicitudes-registro/**",
                                 "/api/reportes/**"
                         ).hasRole("ADMIN")
 
-                        // ADMIN y EMPLEADO: consultar y registrar movimientos
+                        // Consultar productos, bodegas, inventarios y movimientos
                         .requestMatchers(HttpMethod.GET,
                                 "/api/producto/**",
                                 "/api/bodega/**",
                                 "/api/inventario/**",
                                 "/api/movimiento/**"
                         ).hasAnyRole("ADMIN", "EMPLEADO")
+
+                        // Registrar movimientos
                         .requestMatchers(HttpMethod.POST, "/api/movimiento")
                         .hasAnyRole("ADMIN", "EMPLEADO")
+
+                        // Registrar ventas
+                        .requestMatchers(HttpMethod.POST, "/api/venta")
+                        .hasAnyRole("ADMIN", "EMPLEADO")
+
+                        // Consultar ventas: solo ADMIN
+                        .requestMatchers("/api/venta/**").hasRole("ADMIN")
 
                         // Todo lo demás: solo ADMIN
                         .anyRequest().hasRole("ADMIN")

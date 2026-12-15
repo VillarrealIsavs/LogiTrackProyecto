@@ -13,8 +13,7 @@ public record VentaDtoRequest(
         @Positive
         Long clienteId,
 
-        @NotNull(message = "El empleado es obligatorio")
-        @Positive
+        @Positive(message = "El ID del empleado debe ser positivo")
         Long empleadoId,
 
         @NotEmpty(message = "La venta debe tener productos")

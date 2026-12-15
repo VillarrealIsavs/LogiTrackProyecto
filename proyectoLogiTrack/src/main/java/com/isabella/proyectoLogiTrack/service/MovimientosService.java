@@ -42,6 +42,33 @@ public class MovimientosService {
         Bodega origen = obtenerBodega(dto.bodegaOrigenId());
         Bodega destino = obtenerBodega(dto.bodegaDestinoId());
 
+        // Validar que el empleado utilice su propia bodega
+        if (persona instanceof Empleado empleado) {
+
+            Long bodegaEmpleado = empleado.getBodega().getId();
+
+            if (dto.tipoMovimiento() == TipoMovimiento.ENTRADA
+                    && !bodegaEmpleado.equals(destino.getId())) {
+                throw new BusinessRuleException(
+                        "Solo puedes recibir productos en tu propia bodega"
+                );
+            }
+
+            if (dto.tipoMovimiento() == TipoMovimiento.SALIDA
+                    && !bodegaEmpleado.equals(origen.getId())) {
+                throw new BusinessRuleException(
+                        "Solo puedes retirar productos de tu propia bodega"
+                );
+            }
+
+            if (dto.tipoMovimiento() == TipoMovimiento.TRANSFERENCIA
+                    && !bodegaEmpleado.equals(origen.getId())) {
+                throw new BusinessRuleException(
+                        "Solo puedes transferir productos desde tu propia bodega"
+                );
+            }
+        }
+
         List<DetalleMovimiento> detalles = dto.detalles()
                 .stream()
                 .map(detalle -> detalleMapper.DtoToEntity(

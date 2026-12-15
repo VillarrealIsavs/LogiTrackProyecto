@@ -1,4 +1,3 @@
-
 package com.isabella.proyectoLogiTrack.service;
 
 import com.isabella.proyectoLogiTrack.dto.request.VentaDtoRequest;
@@ -10,6 +9,8 @@ import com.isabella.proyectoLogiTrack.mapper.VentaMapper;
 import com.isabella.proyectoLogiTrack.model.*;
 import com.isabella.proyectoLogiTrack.repository.*;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,6 +26,7 @@ public class VentaService {
     private final VentaRepository ventaRepository;
     private final ClienteRepository clienteRepository;
     private final EmpleadoRepository empleadoRepository;
+    private final AdministradorRepository administradorRepository;
     private final ProductoRepository productoRepository;
     private final InventarioBodegaRepository inventarioRepository;
     private final VentaMapper ventaMapper;
@@ -35,17 +37,57 @@ public class VentaService {
     @Transactional
     public VentaDtoResponse guardar(VentaDtoRequest dto) {
 
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication == null || !authentication.isAuthenticated()) {
+            throw new BusinessRuleException("Debes iniciar sesión");
+        }
+
+        boolean esEmpleado = authentication.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_EMPLEADO"));
+
+        boolean esAdmin = authentication.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+
+        Empleado empleado;
+
+        // El empleado autenticado realiza su propia venta
+        if (esEmpleado) {
+            empleado = empleadoRepository
+                    .findByUsername(authentication.getName())
+                    .orElseThrow(() ->
+                            new RecursoNoEncontradoException(
+                                    "Empleado no encontrado"
+                            )
+                    );
+
+            // El administrador selecciona al empleado
+        } else if (esAdmin) {
+
+            if (dto.empleadoId() == null) {
+                throw new BusinessRuleException(
+                        "Debes seleccionar un empleado para la venta"
+                );
+            }
+
+            empleado = empleadoRepository.findById(dto.empleadoId())
+                    .orElseThrow(() ->
+                            new RecursoNoEncontradoException(
+                                    "Empleado no encontrado: " + dto.empleadoId()
+                            )
+                    );
+
+        } else {
+            throw new BusinessRuleException(
+                    "No tienes permiso para registrar ventas"
+            );
+        }
+
         Cliente cliente = clienteRepository.findById(dto.clienteId())
                 .orElseThrow(() ->
                         new RecursoNoEncontradoException(
                                 "Cliente no encontrado: " + dto.clienteId()
-                        )
-                );
-
-        Empleado empleado = empleadoRepository.findById(dto.empleadoId())
-                .orElseThrow(() ->
-                        new RecursoNoEncontradoException(
-                                "Empleado no encontrado: " + dto.empleadoId()
                         )
                 );
 
@@ -56,7 +98,7 @@ public class VentaService {
 
         BigDecimal total = BigDecimal.ZERO;
 
-        // Registrar los detalles y descontar el inventario
+        // Registrar detalles y descontar inventario
         for (var detalleDto : dto.detalles()) {
 
             Producto producto = productoRepository
@@ -173,4 +215,3 @@ public class VentaService {
                 .toList();
     }
 }
-
