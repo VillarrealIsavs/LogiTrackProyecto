@@ -6,9 +6,9 @@ let tokenJWT = localStorage.getItem(TOKEN_KEY) || "";
 
 const datosLocales = {
   productos: [
-    { id: 1, nombre: "Sabrina Pack", categoria: "ACCESORIOS", precio: 220, stockMinimo: 10 },
-    { id: 2, nombre: "Brielle Box", categoria: "LOGISTICA", precio: 300, stockMinimo: 8 },
-    { id: 3, nombre: "Naomi Unit", categoria: "EDICION", precio: 250, stockMinimo: 5 }
+    { id: 1, nombre: "CAMISA EN DEMIN", categoria: "ACCESORIOS", precio: 220, stockMinimo: 10 },
+    { id: 2, nombre: "BAGGY REGULAR JEAN", categoria: "LOGISTICA", precio: 300, stockMinimo: 8 },
+    { id: 3, nombre: "BLUSA CUT-OUT", categoria: "EDICION", precio: 250, stockMinimo: 5 }
   ],
   bodegas: [
     { id: 1, nombre: "Bodega Central", ubicacion: "Zona Franca", capacidad: 5000 },
@@ -131,14 +131,15 @@ function abrirModalProducto(itemPreseleccionado = null) {
           <input type="text" id="mProdNombre" required value="${itemPreseleccionado?.nombre || ""}" placeholder="Ej. Contenedor M" />
         </div>
         <div class="form-group">
-          <label for="mProdCategoria">Categoría</label>
-          <select id="mProdCategoria">
-            <option value="ELECTRONICA">ELECTRONICA</option>
-            <option value="ROPA">ROPA</option>
-            <option value="ALIMENTOS">ALIMENTOS</option>
-            <option value="HOGAR">HOGAR</option>
-            <option value="OTROS" selected>OTROS</option>
-          </select>
+        <label for="mProdCategoria">Categoría</label>
+        <select id="mProdCategoria">
+            <option value="CAMISAS">CAMISAS</option>
+            <option value="PANTALONES">PANTALONES</option>
+            <option value="VESTIDOS">VESTIDOS</option>
+            <option value="CHAQUETAS">CHAQUETAS</option>
+            <option value="CALZADO">CALZADO</option>
+            <option value="ACCESORIOS">ACCESORIOS</option>
+        </select>
         </div>
         <div class="form-group">
           <label for="mProdPrecio">Precio</label>
@@ -448,3 +449,27 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+async function apiRequest(endpoint, options = {}) {
+  const token = localStorage.getItem(CONFIG.TOKEN_KEY);
+  const headers = {
+    "Content-Type": "application/json",
+    ...(options.headers || {})
+  };
+
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
+
+  const response = await fetch(`${CONFIG.API_BASE_URL}${endpoint}`, {
+    ...options,
+    headers
+  });
+
+  if (!response.ok) {
+    throw new Error(`Error ${response.status}`);
+  }
+
+  const text = await response.text();
+  return text ? JSON.parse(text) : null;
+}

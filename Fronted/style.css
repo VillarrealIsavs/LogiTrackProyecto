@@ -1,3 +1,10 @@
+.luckiest-guy-regular {
+  font-family: "Luckiest Guy", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
 :root {
   --pink-primary: #e489a5;
   --pink-soft: #f3b8ca;
@@ -20,7 +27,7 @@ html {
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Archivo Black', sans-serif;
   background-color: var(--bg-white);
   color: var(--text-dark);
   overflow-x: hidden;
@@ -35,6 +42,9 @@ body {
   gap: 16px;
   position: relative;
   z-index: 10;
+}
+.hero-bg-word{
+    font-family: "Luckiest Guy", cursive;
 }
 
 .nav-links {
