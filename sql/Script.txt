@@ -1,0 +1,134 @@
+
+CREATE TABLE persona (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    tipo VARCHAR(31) NOT NULL,
+    nombre VARCHAR(80) NOT NULL,
+    apellido VARCHAR(80) NOT NULL,
+    documento VARCHAR(20) NOT NULL UNIQUE
+);
+
+CREATE TABLE cliente (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(80) NOT NULL,
+    apellido VARCHAR(80) NOT NULL,
+    documento VARCHAR(20) NOT NULL UNIQUE,
+    telefono VARCHAR(20),
+    correo VARCHAR(100)
+);
+
+CREATE TABLE producto (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50) NOT NULL,
+    descripcion VARCHAR(100),
+    categoria VARCHAR(255) NOT NULL,
+    precio DECIMAL(12,2) NOT NULL,
+    marca VARCHAR(50),
+    talla VARCHAR(20),
+    color VARCHAR(30)
+);
+
+CREATE TABLE bodega (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    ubicacion VARCHAR(150) NOT NULL,
+    ciudad VARCHAR(80) NOT NULL,
+    capacidad INT NOT NULL,
+    encargado_id BIGINT,
+    FOREIGN KEY (encargado_id) REFERENCES persona(id)
+);
+
+CREATE TABLE administrador (
+    id BIGINT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(100) NOT NULL,
+    FOREIGN KEY (id) REFERENCES persona(id)
+);
+
+CREATE TABLE empleado (
+    id BIGINT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(100) NOT NULL,
+    bodega_id BIGINT NOT NULL,
+    FOREIGN KEY (id) REFERENCES persona(id),
+    FOREIGN KEY (bodega_id) REFERENCES bodega(id)
+);
+
+CREATE TABLE venta (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    fecha DATETIME(6),
+    cliente_id BIGINT NOT NULL,
+    empleado_id BIGINT NOT NULL,
+    total DECIMAL(12,2) NOT NULL,
+    FOREIGN KEY (cliente_id) REFERENCES cliente(id),
+    FOREIGN KEY (empleado_id) REFERENCES empleado(id)
+);
+
+CREATE TABLE detalle_venta (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    venta_id BIGINT NOT NULL,
+    producto_id BIGINT NOT NULL,
+    cantidad INT NOT NULL,
+    precio_unitario DECIMAL(12,2) NOT NULL,
+    subtotal DECIMAL(12,2) NOT NULL,
+    FOREIGN KEY (venta_id) REFERENCES venta(id),
+    FOREIGN KEY (producto_id) REFERENCES producto(id)
+);
+
+CREATE TABLE inventario_bodega (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    bodega_id BIGINT NOT NULL,
+    producto_id BIGINT NOT NULL,
+    cantidad INT NOT NULL,
+    CONSTRAINT uk_inventario_bodega_producto
+        UNIQUE (bodega_id, producto_id),
+    FOREIGN KEY (bodega_id) REFERENCES bodega(id),
+    FOREIGN KEY (producto_id) REFERENCES producto(id)
+);
+
+CREATE TABLE movimiento (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    fecha DATETIME(6) NOT NULL,
+    tipo VARCHAR(255) NOT NULL,
+    persona_id BIGINT NOT NULL,
+    bodega_origen_id BIGINT,
+    bodega_destino_id BIGINT,
+    FOREIGN KEY (persona_id) REFERENCES persona(id),
+    FOREIGN KEY (bodega_origen_id) REFERENCES bodega(id),
+    FOREIGN KEY (bodega_destino_id) REFERENCES bodega(id)
+);
+
+CREATE TABLE detalle_movimiento (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    movimiento_id BIGINT NOT NULL,
+    producto_id BIGINT NOT NULL,
+    cantidad INT NOT NULL,
+    FOREIGN KEY (movimiento_id) REFERENCES movimiento(id),
+    FOREIGN KEY (producto_id) REFERENCES producto(id)
+);
+
+CREATE TABLE auditoria (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    tipo_operacion VARCHAR(255) NOT NULL,
+    fecha_hora DATETIME(6) NOT NULL,
+    persona_id BIGINT NOT NULL,
+    entidad VARCHAR(60) NOT NULL,
+    entidad_id BIGINT,
+    valores_anteriores JSON,
+    valores_nuevos JSON,
+    FOREIGN KEY (persona_id) REFERENCES persona(id)
+);
+
+CREATE TABLE solicitud_registro (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(80) NOT NULL,
+    apellido VARCHAR(80) NOT NULL,
+    documento VARCHAR(20) NOT NULL UNIQUE,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(100) NOT NULL,
+    fecha_solicitud DATETIME(6) NOT NULL,
+    estado VARCHAR(15) NOT NULL,
+    fecha_revision DATETIME(6),
+    revisado_por_id BIGINT,
+    motivo_rechazo VARCHAR(255),
+    FOREIGN KEY (revisado_por_id) REFERENCES persona(id)
+);
